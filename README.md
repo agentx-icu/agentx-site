@@ -18,7 +18,7 @@ Then open <http://localhost:8080/>. The language switch remembers a visitor's ch
 
 ## GitHub Pages deployment
 
-The `main` branch is deployed by `.github/workflows/pages.yml` using the official Pages artifact and deployment actions. In the repository settings:
+The `master` branch is deployed by `.github/workflows/pages.yml` using the official Pages artifact and deployment actions. In the repository settings:
 
 1. Open **Settings → Pages** and set **Source** to **GitHub Actions**.
 2. Add `agentx.icu` as the custom domain if it is not picked up from `CNAME`.
@@ -26,7 +26,7 @@ The `main` branch is deployed by `.github/workflows/pages.yml` using the officia
 
 The workflow intentionally publishes the repository root as-is: no build step or third-party runtime is required. `tools/` is published too; it holds only the check script and the social preview template.
 
-`.github/workflows/check.yml` runs `python3 tools/check_site.py` on every push and pull request. It fails when a local file or `#anchor` referenced by `index.html` or `404.html` is missing, when an English string has no Chinese counterpart, when the JSON-LD is not valid JSON, or when a project card's platform tags differ from that project's `operatingSystem` in the JSON-LD.
+`.github/workflows/check.yml` runs `python3 tools/check_site.py` on pushes to `master` and on every pull request. It fails when a local file or `#anchor` referenced by `index.html` or `404.html` is missing, when an English string has no Chinese counterpart, when the JSON-LD is not valid JSON, or when a project card's platform tags differ from that project's `operatingSystem` in the JSON-LD.
 
 ## Languages
 
