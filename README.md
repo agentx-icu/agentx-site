@@ -1,6 +1,6 @@
 # agentx.icu
 
-The public home for agentx.icu — a small workshop for open-source, privacy-first communication tools.
+The public home for agentx.icu, a small workshop for privacy-first communication tools.
 
 - Live site: <https://agentx.icu/>
 - GitHub organisation: <https://github.com/agentx-icu>
