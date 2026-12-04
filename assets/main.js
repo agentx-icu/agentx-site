@@ -4,12 +4,12 @@
   const supported = ['en', 'zh'];
   const meta = {
     en: {
-      title: 'agentx.icu — Open tools for private communication',
-      description: 'agentx.icu creates open-source, privacy-first communication tools: toxee, MorseCQ, and DitMesh.'
+      title: 'agentx.icu — Tools for private communication',
+      description: 'Explore privacy-first communication tools from agentx.icu including Toxee, MorseCQ, and DitMesh.'
     },
     zh: {
-      title: 'agentx.icu — 开源、隐私优先的通讯工具',
-      description: 'agentx.icu 打造开源、隐私优先的通讯工具：toxee、MorseCQ 与 DitMesh。'
+      title: 'agentx.icu — 隐私优先的通讯工具',
+      description: '了解 agentx.icu 的隐私优先工具，包括 Toxee、MorseCQ 和 DitMesh。'
     }
   };
 
@@ -33,10 +33,12 @@
     root.lang = next === 'zh' ? 'zh-Hans' : 'en';
     document.title = meta[next].title;
     document.querySelector('meta[name="description"]').setAttribute('content', meta[next].description);
-    // Each project site has /en/ and /zh/ pages; send visitors to the one in
-    // the language they are reading.
+    // Each project site serves /en/ and /zh/ at its own origin. Keep any
+    // query and section fragment when switching to the selected language.
     document.querySelectorAll('a[data-site]').forEach((a) => {
-      a.href = new URL(next + '/', a.href.replace(/(en|zh)\/$/, '')).href;
+      const url = new URL(a.href);
+      url.pathname = '/' + next + '/';
+      a.href = url.href;
     });
     if (toggle) {
       toggle.textContent = next === 'zh' ? 'EN' : '中文';
